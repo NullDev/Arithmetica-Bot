@@ -155,8 +155,14 @@ const failed = async function(message, lastNumber, result){
         + " " + (lastNumber === best ? res + " 😄" : "🙁");
         if (lastNumber === best){
             const lastCorrectMessage = await guildDb.get(`guild-${message.guildId}.last-correct-message`);
-            if (lastCorrectMessage){
-                await message.channel.messages.fetch(lastCorrectMessage).then(msg => msg.react("👑").catch(e => Log.error("Failed to react to message: ", e)));
+            const tMsg = lastCorrectMessage
+                ? await message.channel.messages.fetch(lastCorrectMessage).catch(() => null)
+                : null;
+
+            if (!tMsg && lastCorrectMessage) Log.warn("Last correct message not found: " + lastCorrectMessage);
+
+            if (tMsg){
+                tMsg.react("👑").catch(e => Log.error("Failed to react to message: ", e));
 
                 const oldMsgId = await guildDb.get(`guild-${message.guildId}.highscore-msg-id`);
                 if (oldMsgId){
@@ -167,7 +173,6 @@ const failed = async function(message, lastNumber, result){
 
                 const pinEnabled = await guildDb.get(`guild-${message.guildId}.pin-highscore`) ?? defaults.pin_highscore;
                 if (pinEnabled){
-                    const tMsg = await message.channel.messages.fetch(lastCorrectMessage);
                     tMsg.pin().catch(e => Log.error("Failed to pin message: ", e));
 
                     await guildDb.set(`guild-${message.guildId}.highscore-msg-id`, tMsg.id);
@@ -179,7 +184,8 @@ const failed = async function(message, lastNumber, result){
     await message.reply(`<@${message.author.id}> ${response}`).catch(async() => {
         Log.warn("Failed to reply to message: " + message.id);
         if ("send" in message.channel){
-            await message.channel.send(`<@${message.author.id}> ${response}`);
+            await message.channel.send(`<@${message.author.id}> ${response}`)
+                .catch(e => Log.error("Failed to send fail message: ", e));
         }
     });
 

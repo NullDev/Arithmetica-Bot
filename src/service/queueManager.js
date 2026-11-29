@@ -63,8 +63,16 @@ class QueueManager {
         if (!queueInfo) return;
         while (queueInfo.messages.length > 0){
             const message = queueInfo.messages[0];
-            await countingService(message);
-            queueInfo.messages.shift();
+            try {
+                await countingService(message);
+            }
+            catch (e){
+                const err = e instanceof Error ? e : new Error(String(e));
+                Log.error(`[QUEUE] Failed to process message ${message.id} in guild ${guildId}: `, err);
+            }
+            finally {
+                queueInfo.messages.shift();
+            }
         }
     }
 
