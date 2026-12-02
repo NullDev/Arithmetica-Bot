@@ -247,7 +247,7 @@ const countingService = async function(message){
         });
     }
 
-    const newMemberCooldown = await guildDb.get(`guild-${guild}.new-member-cooldown`) || defaults.new_member_cooldown;
+    const newMemberCooldown = await guildDb.get(`guild-${guild}.new-member-cooldown`) ?? defaults.new_member_cooldown;
     if (newMemberCooldown > 0){
         const memberSince = message.member?.joinedTimestamp;
         if (memberSince){

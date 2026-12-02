@@ -26,6 +26,7 @@ export default {
             option.setName("timeout")
                 .setDescription(translations.cooldown.options.timeout.desc)
                 .setDescriptionLocalizations(translations.cooldown.options.timeout.translations)
+                .setMinValue(0)
                 .setRequired(true)),
 
     /**
@@ -33,7 +34,7 @@ export default {
      */
     async execute(interaction){
         let timeout = Number(interaction.options.get("timeout")?.value);
-        if (!timeout || isNaN(timeout)) timeout = defaults.new_member_cooldown;
+        if (isNaN(timeout)) timeout = defaults.new_member_cooldown;
         await db.set(`guild-${interaction.guildId}.new-member-cooldown`, timeout);
         return await interaction.reply({
             content: timeout === 0
