@@ -2,6 +2,7 @@ import path from "node:path";
 import { SlashCommandBuilder, PermissionFlagsBits, InteractionContextType } from "discord.js";
 import { QuickDB } from "quick.db";
 import translations from "../../../locales/commands/translations.js";
+import getChannelPermissionWarning from "../../service/channelPermissions.js";
 
 // ========================= //
 // = Copyright (c) NullDev = //
@@ -26,9 +27,15 @@ export default {
     async execute(interaction){
         const lastCount = await db.get(`guild-${interaction.guildId}.count`) || "0";
 
-        return await interaction.reply({
+        await interaction.reply({
             content: String(lastCount),
             ephemeral: false,
         });
+
+        const warning = await getChannelPermissionWarning(
+            interaction.guild,
+            await db.get(`guild-${interaction.guildId}.channel`),
+        );
+        if (warning) await interaction.followUp({ content: warning, ephemeral: true });
     },
 };

@@ -3,6 +3,7 @@ import { SlashCommandBuilder, PermissionFlagsBits, ChannelType, InteractionConte
 import { QuickDB } from "quick.db";
 import createYesNoInteraction from "../../events/yesNoInteraction.js";
 import translations from "../../../locales/commands/translations.js";
+import getChannelPermissionWarning from "../../service/channelPermissions.js";
 import __ from "../../service/i18n.js";
 
 // ========================= //
@@ -70,14 +71,12 @@ export default {
         await db.delete(`guild-${interaction.guildId}.lastUser`);
         await db.set(`guild-${interaction.guildId}.count`, 0);
 
+        const warning = await getChannelPermissionWarning(interaction.guild, val);
+        const content = (await __("replies.channel_set", channel.value ?? val)(interaction.guildId))
+            + (warning ? "\n\n" + warning : "");
+
         return interaction.deferred
-            ? await interaction.followUp({
-                content: await __("replies.channel_set", channel.value ?? val)(interaction.guildId),
-                ephemeral: true,
-            })
-            : await interaction.reply({
-                content: await __("replies.channel_set", channel.value ?? val)(interaction.guildId),
-                ephemeral: true,
-            });
+            ? await interaction.followUp({ content, ephemeral: true })
+            : await interaction.reply({ content, ephemeral: true });
     },
 };
