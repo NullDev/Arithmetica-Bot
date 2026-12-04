@@ -24,7 +24,9 @@
         "math_only": "Nur Mathe-Ausdrücke sind in diesem Channel erlaubt! Normales Zählen wurde deaktiviert.",
         "tex_on_windows": "Der Bot läuft derzeit auf Windows und kann daher diesen Befehl nicht ausführen.",
         "no_channel_perm": "Es sieht so aus, als hätte ich nicht die Berechtigung, um Channel zu erstellen.",
-        "bot_ban": "Netter Versuch, aber ich kann mich nicht selbst bannen :)"
+        "bot_ban": "Netter Versuch, aber ich kann mich nicht selbst bannen :)",
+        "channel_no_access": "⚠️ Ich habe keinen Zugriff auf den Zähl-Channel %s. Entweder existiert er nicht mehr oder mir fehlt dort die Berechtigung `View Channel`. Solange das nicht behoben ist, kann ich nicht zählen!",
+        "channel_missing_perms": "⚠️ Mir fehlen im Zähl-Channel %s folgende Berechtigungen: %s. Solange das nicht behoben ist, funktioniert das Zählen nicht richtig!"
     },
     "replies": {
         "bot_info_tagline": "Discord Bot zum Zählen. Erlaubt arithmetische Ausdrücke.",

@@ -24,7 +24,9 @@
         "math_only": "Seules les expressions mathématiques sont autorisées dans ce canal ! Le comptage normal a été désactivé.",
         "tex_on_windows": "Le bot est actuellement en cours d'exécution sur Windows et ne peut donc pas exécuter cette commande.",
         "no_channel_perm": "Il semble que je n'ai pas la permission de créer des salons.",
-        "bot_ban": "Essaie encore, mais je ne peux pas me bannir :)"
+        "bot_ban": "Essaie encore, mais je ne peux pas me bannir :)",
+        "channel_no_access": "⚠️ Je n'ai pas accès au salon de comptage %s. Soit il n'existe plus, soit il me manque la permission `View Channel` dans ce salon. Je ne peux pas compter tant que ce n'est pas corrigé !",
+        "channel_missing_perms": "⚠️ Il me manque les permissions suivantes dans le salon de comptage %s : %s. Le comptage ne fonctionnera pas correctement tant que ce n'est pas corrigé !"
     },
     "replies": {
         "bot_info_tagline": "Bot Discord pour compter. Autorise les expressions arithmétiques.",

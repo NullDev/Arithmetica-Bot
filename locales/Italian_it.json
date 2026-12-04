@@ -24,7 +24,9 @@
         "math_only": "In questo canale sono consentite solo espressioni matematiche! Il conteggio normale è stato disabilitato.",
         "tex_on_windows": "Il bot è attualmente in esecuzione su Windows e quindi non può eseguire questo comando.",
         "no_channel_perm": "Sembra che non abbia i permessi per creare canali.",
-        "bot_ban": "Bel tentativo, ma non posso bannare me stesso :)"
+        "bot_ban": "Bel tentativo, ma non posso bannare me stesso :)",
+        "channel_no_access": "⚠️ Non riesco ad accedere al canale di conteggio %s. O non esiste più oppure mi manca il permesso `View Channel` in quel canale. Non posso contare finché il problema non viene risolto!",
+        "channel_missing_perms": "⚠️ Mi mancano i seguenti permessi nel canale di conteggio %s: %s. Il conteggio non funzionerà correttamente finché il problema non viene risolto!"
     },
     "replies": {
         "bot_info_tagline": "Bot Discord per il conteggio. Supporta espressioni aritmetiche.",
